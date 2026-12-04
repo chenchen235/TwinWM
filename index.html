@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#172622">
+<title>TwinWM: A Twin Knows What Pixels Don’t</title>
+<meta name="description" content="TwinWM pairs a 33B action-conditioned video generator with a calibrated digital twin during training via Twin Preference Optimization (TwinPO), improving contact fidelity, counterfactual grounding, and closed-loop policy evaluation.">
+<meta property="og:title" content="TwinWM: A Twin Knows What Pixels Don’t">
+<meta property="og:description" content="Video Generators as Physically Grounded Robot World Models · UCAS, ShanghaiTech University & KlingAI Research">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chenchen235.github.io/TwinWM/">
+<meta property="og:image" content="https://chenchen235.github.io/TwinWM/assets/film-poster.jpg">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#film-section" aria-label="TwinWM project home"><span class="mark" aria-hidden="true"><i></i><i></i></span>TwinWM</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#film-section">Film</a>
+      <a href="#method">Method</a>
+      <a href="#workcell">Workcell</a>
+      <a href="#experiments">IWS</a>
+      <a href="#franka">Franka FR3</a>
+      <a href="#citation">BibTeX</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="film-section" aria-label="Research film">
+      <div>
+        <h1>A Twin Knows <em>What Pixels Don’t</em></h1>
+        <p class="subtitle">Video Generators as Physically Grounded Robot World Models</p>
+        <p class="authors"><span class="author-item">Chen Chen<sup>1,3,*</sup></span><span class="author-sep">&ensp;</span><span class="author-item">Chaonan Ji<sup>3,†</sup></span><span class="author-sep">&ensp;</span><span class="author-item">Hanzhuo Huang<sup>2,3,*</sup></span><span class="author-sep">&ensp;</span><span class="author-item">Xiaoqiang Liu<sup>3</sup></span><span class="author-sep">&ensp;</span><span class="author-item">Guoxin Zhang<sup>3</sup></span><span class="author-sep">&ensp;</span><span class="author-item">Pengfei Wan<sup>3,‡</sup></span></p>
+        <p class="orgs"><sup>1</sup>University of Chinese Academy of Sciences &nbsp;·&nbsp; <sup>2</sup>ShanghaiTech University &nbsp;·&nbsp; <sup>3</sup>KlingAI&nbsp;Research</p>
+        <p class="author-notes"><sup>*</sup>This work was conducted during the authors’ internships at KlingAI. &nbsp;·&nbsp; <sup>†</sup>Project Leader. &nbsp;·&nbsp; <sup>‡</sup>Corresponding Author.</p>
+        <div class="actions">
+          <a class="btn dark" href="assets/TwinWM-arXiv.pdf">Paper PDF</a>
+          <a class="btn" href="https://github.com/chenchen235/TwinWM">GitHub</a>
+          <a class="btn" href="#workcell">Demos</a>
+          <a class="btn" href="#citation">BibTeX</a>
+        </div>
+      </div>
+      <div class="player">
+        <div class="screen">
+          <video id="film" controls playsinline preload="metadata" poster="assets/film-poster.jpg" aria-label="Narrated TwinWM research film">
+            <source src="assets/film.mp4" type="video/mp4">
+            <track kind="captions" src="assets/en.vtt" srclang="en" label="English (CC)">
+            <track kind="subtitles" src="assets/zh.vtt" srclang="zh" label="中文">
+            <a href="assets/film.mp4">Download the film</a>
+          </video>
+          <button hidden type="button" class="play-cover" id="playcover" aria-label="Play the narrated research film">
+            <span class="play-circle" aria-hidden="true">▶</span>
+            <strong>Play research film</strong>
+          </button>
+        </div>
+        <div class="meta">
+          <span>English narration · Burned-in captions (CC toggle for 中文) · Piper + IWS + Franka FR3</span>
+          <span class="duration">1 min 39 s</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-strip" aria-label="Key quantitative highlights">
+      <div class="kpi-card hl">
+        <span class="k-num">64.8%</span>
+        <span class="k-label">Held-out placement recall</span>
+        <span class="k-sub">+16.7 pp over TwinWM (SFT) across 162 twin placements</span>
+      </div>
+      <div class="kpi-card hl">
+        <span class="k-num">5×</span>
+        <span class="k-label">Real-image placement recall</span>
+        <span class="k-sub">10.0% → 50.0% from real camera first frames (p = 0.004)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="k-num">−73%</span>
+        <span class="k-label">Grasp-offset curve error</span>
+        <span class="k-sub">0.141 → 0.038 across 290 lateral grasp-offset windows</span>
+      </div>
+      <div class="kpi-card">
+        <span class="k-num">0.895 / 0.77</span>
+        <span class="k-label">Closed-loop policy ranking ρ</span>
+        <span class="k-sub">5 Piper policies (ρ = 0.895) &amp; 9 dark Franka FR3 policies (ρ = 0.77)</span>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div class="method-top">
+        <h2 id="method-title" class="serif">Teaching a world model<br>through contact</h2>
+        <p>Action-conditioned video world models learn robot dynamics from pixel reconstruction, yet physical contact occupies only a tiny fraction of the image and recorded demonstrations observe only a single executed outcome. <b>TwinWM</b> pairs a 33B video-audio generator with a calibrated digital twin during training while running purely from camera images and joint actions at test time. Executing identical and counterfactual actions in the twin supplies both balanced trajectories under scarce real data and 3D contact ground truth for <b>Twin Preference Optimization (TwinPO)</b>, which recovers 3D gripper–object states from predicted views and updates a rank-128 LoRA adapter via contact-weighted Flow-DPO.</p>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar">
+          <span class="p-idx">01 · Architecture</span>
+          <h3>Action-conditioned 33B backbone</h3>
+          <p>Normalizes dual-arm joint actions into the synchronized stereo audio pathway of MiniMax H3 (33B) and couples calibrated multi-view cameras via PRoPE with zero added parameters.</p>
+        </div>
+        <div class="pillar">
+          <span class="p-idx">02 · Counterfactual Oracle</span>
+          <h3>Training-time digital twin</h3>
+          <p>Runs identical and edited joint actions from the same initial scene to supply 3D contact trajectories and balanced low-data coverage, with zero simulator dependence at inference.</p>
+        </div>
+        <div class="pillar">
+          <span class="p-idx">03 · Offline Alignment</span>
+          <h3>Contact-weighted Flow-DPO (TwinPO)</h3>
+          <p>Scores candidate rollouts by intrinsic physics and twin agreement, builds preference pairs on visible contact disagreements, and focuses LoRA updates on contact regions and intervals.</p>
+        </div>
+      </div>
+
+      <figure class="method-fig">
+        <img src="assets/fig2_method.png" alt="Overview of TwinWM architecture, digital twin verification, and TwinPO preference update" loading="lazy">
+        <figcaption><b>Overview of TwinWM and TwinPO (Paper Fig. 3).</b> (a) Joint actions enter the 33B MiniMax H3 video generator via its stereo audio projection with PRoPE camera poses while the calibrated digital twin executes identical joint actions from the same initial scene. (b) Candidate rollouts are verified against twin gripper-to-object trajectories around lift-off (frame 26). (c) TwinPO forms preference pairs (<em>V</em><sub>1</sub>, <em>V</em><sub>2</sub>) and (<em>V</em><sub>1</sub>, <em>V</em><sub>3</sub>) and focuses Flow-DPO updates on contact regions and intervals.</figcaption>
+      </figure>
+    </section>
+  </main>
+</div>
+
+<section id="workcell" class="experiments workcell-sec" aria-labelledby="wc-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="badge-tag">Primary Benchmark · AgileX Piper Workcell</span>
+        <h2 id="wc-title" class="serif">Workcell contact &amp; policy selection</h2>
+      </div>
+      <p class="sec-lead">Calibrated multi-view pick-and-place workcell: real-image initialization, graded grasp-offset boundary curves, supervision ablations, and closed-loop ranking of five π<sub>0.5</sub> checkpoints.</p>
+    </div>
+
+    <div class="panel">
+      <figure class="board">
+        <div class="cols cols-3" aria-hidden="true"><span>Real robot</span><span>TwinWM (SFT)</span><span>TwinWM</span></div>
+        <div class="motion">
+          <div class="rowlabels"><span>Left wrist</span><span>Head camera</span></div>
+          <video id="wc-grid" muted playsinline preload="metadata" aria-label="Real robot vs TwinWM (SFT) vs TwinWM on workcell demonstration 162703" poster="assets/workcell-162703.jpg" src="assets/workcell-162703.mp4"></video>
+        </div>
+        <div class="controls">
+          <button type="button" id="wc-play">Play</button>
+          <input id="wc-scrub" type="range" aria-label="Workcell action frame" min="0" max="162" step="1" value="0">
+          <output id="wc-frame" for="wc-scrub">0/162</output>
+        </div>
+        <figcaption>Real demonstration 162703 (real first frames, identical robot actions). Action frames 0–162 at 20 Hz with outcome callouts on the bowl.</figcaption>
+      </figure>
+
+      <div class="result">
+        <h3>Same real actions, opposite physical outcomes</h3>
+        <p>Initialized from real wrist and head images under identical joint actions, TwinWM (SFT) leaves the blue block on the table while TwinWM reproduces the lift and placement in the yellow bowl — lifting real-image recall 5× (10.0% → 50.0%) and cutting grasp-offset curve error by 73%.</p>
+        <table class="numbers" aria-label="Piper workcell Table 1 benchmarks">
+          <thead><tr><th scope="col">Workcell Benchmark (n)</th><th scope="col">TwinWM (SFT)</th><th scope="col" class="hl">TwinWM</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Outcome agreement ↑ (316)</th><td>72.8%</td><td class="hl">81.0% (+8.2)</td></tr>
+            <tr><th scope="row">Placement recall ↑ (162)</th><td>48.1%</td><td class="hl">64.8% (+16.7)</td></tr>
+            <tr><th scope="row">Lift-curve error ↓ (290 win.)</th><td>0.141</td><td class="hl">0.038 (−73%)</td></tr>
+            <tr><th scope="row">Real-init recall ↑ (30 replays)</th><td>10.0%</td><td class="hl">50.0% (+40.0)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="wc-evidence">
+      <div class="wc-card span-2">
+        <h4>Three contact failure modes resolved under identical actions</h4>
+        <p class="wc-sub">Across held-out Piper workcell layouts, TwinWM (SFT) misses grasps, drops the block mid-transit, or loses the block above the bowl; TwinWM reproduces the physical placement across all three cases (Paper Fig. 4).</p>
+        <img src="assets/fig3_qual.png" alt="Three contact failure modes: missed grasp, drop, and vanished block resolved by TwinWM" loading="lazy">
+      </div>
+
+      <div class="wc-card">
+        <h4>Grasp-offset tolerance curve &amp; supervision ablation</h4>
+        <p class="wc-sub">Across 290 perturbed grasp windows, TwinWM cuts lift-curve error by 73% (0.141 → 0.038, largest gain at the 1.5–2.5 cm boundary), outperforming +RFT (0.110), +VLM reward (0.221), +kinematic (0.134), and partial rewards (Paper Fig. 5 &amp; Tab. 2).</p>
+        <img src="assets/fig4_contact.png" alt="Grasp tolerance lift probability curve and supervision ablation" loading="lazy">
+      </div>
+
+      <div class="wc-card wc-policy">
+        <h4>Closed-loop policy ranking across five π<sub>0.5</sub> checkpoints</h4>
+        <p class="wc-sub">Evaluating five π<sub>0.5</sub> checkpoints in closed loop inside the world model (220 rollouts per evaluator), closed-loop TwinWM ranks the top two policies first and halves false placements at 20k (Paper Fig. 6 &amp; Tab. 3).</p>
+        <img src="assets/policy_selection.png" alt="Closed-loop ranking of five policy checkpoints vs digital twin" loading="lazy">
+        <div class="wc-kpis">
+          <div class="wc-kpi accent"><span>Spearman ρ ↑</span><strong>0.616 → 0.895</strong><small>TwinWM (SFT) → TwinWM (CL) · +0.279</small></div>
+          <div class="wc-kpi accent"><span>Pearson r ↑</span><strong>0.761 → 0.951</strong><small>TwinWM (SFT) → TwinWM (CL) · +0.190</small></div>
+          <div class="wc-kpi"><span>Selection regret (MMRV ↓)</span><strong>0.030 → 0.007</strong><small>78% lower top-policy selection regret</small></div>
+          <div class="wc-kpi"><span>20k confirmed placements ↑</span><strong>9 → 12 / 60</strong><small>False placements halved (14 → 7)</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiments" class="experiments white-sec" aria-labelledby="ex-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="badge-tag">External Real-Robot Benchmark · Interactive World Simulator (IWS)</span>
+        <h2 id="ex-title" class="serif">Four materials &amp; counterfactual edits on IWS</h2>
+      </div>
+      <p class="sec-lead">Synchronized rollouts comparing the calibrated digital twin, IWS, TwinWM (SFT), and TwinWM under identical edited actions across rigid, deformable, granular, and planar-pushing tasks.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="IWS Robot task">
+      <button type="button" role="tab" id="tab-iws-mug" data-group="iws" data-id="mug" aria-controls="iws-panel" aria-selected="true">Mug grasping</button>
+      <button type="button" role="tab" id="tab-iws-rope" data-group="iws" data-id="rope" aria-controls="iws-panel" aria-selected="false">Rope routing</button>
+      <button type="button" role="tab" id="tab-iws-sweep" data-group="iws" data-id="sweep" aria-controls="iws-panel" aria-selected="false">Pile sweeping</button>
+      <button type="button" role="tab" id="tab-iws-push" data-group="iws" data-id="push" aria-controls="iws-panel" aria-selected="false">Push-T</button>
+    </div>
+    <div id="iws-panel" class="panel" role="tabpanel" aria-labelledby="tab-iws-mug">
+      <figure class="board">
+        <div class="cols" aria-hidden="true"><span>Digital twin</span><span>IWS</span><span>TwinWM (SFT)</span><span>TwinWM</span></div>
+        <div class="motion">
+          <div class="rowlabels"><span id="iws-row-a">Keep open</span><span id="iws-row-b">Early release</span></div>
+          <video id="iws-grid" muted playsinline preload="metadata" aria-label="Two actions by four models, synchronized at the same action frame" poster="assets/mug.jpg" src="assets/mug.mp4"></video>
+        </div>
+        <div class="controls">
+          <button type="button" id="iws-play">Play</button>
+          <input id="iws-scrub" type="range" aria-label="Action frame" min="0" max="192" step="1" value="0">
+          <output id="iws-frame" for="iws-scrub">0/192</output>
+        </div>
+        <figcaption id="iws-legend">Keep open — episode 516, seed 0. Early release — episode 518, seed 3. Front camera · Action frames 0–192 at 10 Hz.</figcaption>
+      </figure>
+      <div class="result">
+        <h3 id="iws-title">Where does the mug land?</h3>
+        <p id="iws-copy">Compare two edited actions across the calibrated twin, IWS, TwinWM (SFT), and TwinWM.</p>
+        <table class="numbers" aria-label="Aggregate counterfactual results for this task">
+          <thead><tr><th scope="col">Model</th><th scope="col" id="iws-thead">False placements ↓</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">IWS</th><td id="iws-n-iws">52 / 125</td></tr>
+            <tr><th scope="row">TwinWM (SFT)</th><td id="iws-n-sft">74 / 125</td></tr>
+            <tr><th scope="row">TwinWM</th><td id="iws-n-twinpo">50 / 125</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="iws-ladder">
+      <h4>Recorded-Action Reconstruction Across External World-Model Baselines (Paper Tab. 4)</h4>
+      <p class="wc-sub">PSNR (dB) ↑ / LPIPS ↓ over 192 steps at 128×128. Top block reports published benchmark numbers from Wang et al. (PSNR range 1); bottom block reports matched 10-episode official validation rollouts using the released IWS script (PSNR range 2 on [0, 1], +6.02 dB offset). TwinWM (SFT) also raises final-mask F-score over IWS across Sweep (0.70 → 0.86), Rope (0.79 → 0.91), and Push-T (0.57 → 0.83) while matching 10/10 recorded mug placements.</p>
+      <table class="ladder-table" aria-label="External world-model baselines on IWS recorded actions">
+        <thead><tr><th>Model (PSNR ↑ / LPIPS ↓)</th><th>Mug</th><th>Sweep</th><th>Rope</th><th>Push-T</th></tr></thead>
+        <tbody>
+          <tr class="sec-row"><td colspan="5">Published benchmark (Wang et al., PSNR range 1)</td></tr>
+          <tr><td>DINO-WM</td><td>19.87 / 0.192</td><td>19.52 / 0.146</td><td>17.36 / 0.234</td><td>17.59 / 0.303</td></tr>
+          <tr><td>UVA</td><td>18.36 / 0.242</td><td>19.00 / 0.205</td><td>17.91 / 0.246</td><td>16.80 / 0.351</td></tr>
+          <tr><td>Cosmos</td><td>20.35 / 0.168</td><td>19.59 / 0.160</td><td>18.89 / 0.201</td><td>17.48 / 0.327</td></tr>
+          <tr><td>Dreamer4</td><td>21.28 / 0.156</td><td>23.30 / 0.091</td><td>20.00 / 0.185</td><td>21.65 / 0.154</td></tr>
+          <tr><td>IWS</td><td class="best">25.17 / 0.042</td><td class="best">29.11 / 0.025</td><td class="best">25.95 / 0.045</td><td class="best">27.16 / 0.045</td></tr>
+          <tr class="sec-row"><td colspan="5">Matched 10-episode official validation (released IWS script, PSNR range 2)</td></tr>
+          <tr><td>IWS</td><td>29.85 / 0.039</td><td>33.21 / 0.024</td><td>30.77 / 0.039</td><td>30.23 / 0.051</td></tr>
+          <tr class="ours-row"><td>TwinWM (SFT)</td><td class="best">30.60 / 0.038</td><td class="best">35.68 / 0.017</td><td class="best">33.10 / 0.025</td><td class="best">33.14 / 0.029</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="franka" class="experiments franka-sec" aria-labelledby="franka-heading">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="badge-new">Cross-Embodiment Transfer · 33 Dark Real Demos (~9 min)</span>
+        <h2 id="franka-heading" class="serif">Dark Franka FR3:<br>Twin Data, then TwinPO</h2>
+      </div>
+      <p class="sec-lead">Two-stage grounding on a dark 7-DoF Franka FR3 arm with black Robotiq gripper: <strong>Stage 1</strong> (Real-only SFT → Twin-aug. SFT) adds 1,593 balanced twin episodes and dual-domain PRoPE to overcome real-data scarcity; <strong>Stage 2</strong> (Twin-aug. SFT → TwinWM) applies TwinPO to eliminate hallucinations and unlock nine-policy closed-loop ranking.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Franka FR3 evaluation mode">
+      <button type="button" role="tab" id="tab-franka-open" data-group="franka" data-id="open" aria-controls="franka-panel" aria-selected="true">1. Dark real open-loop replay</button>
+      <button type="button" role="tab" id="tab-franka-clreal" data-group="franka" data-id="clreal" aria-controls="franka-panel" aria-selected="false">2. Dark real-init closed-loop</button>
+      <button type="button" role="tab" id="tab-franka-cltwin" data-group="franka" data-id="cltwin" aria-controls="franka-panel" aria-selected="false">3. Twin-init closed-loop &amp; ranking</button>
+    </div>
+
+    <div id="franka-panel" class="panel panel-wide" role="tabpanel" aria-labelledby="tab-franka-open">
+      <figure class="board">
+        <div id="franka-cols" class="cols" aria-hidden="true"><span>Real robot</span><span>Real-only SFT</span><span class="mid-col">Twin-aug. SFT</span><span>TwinWM</span></div>
+        <div class="motion">
+          <div class="rowlabels"><span id="franka-row-a">Recorded success</span><span id="franka-row-b">Recorded failure</span></div>
+          <video id="franka-grid" muted playsinline preload="metadata" aria-label="Franka FR3 two-stage progression synchronized comparison" poster="assets/franka-open.jpg" src="assets/franka-open.mp4"></video>
+        </div>
+        <div class="controls">
+          <button type="button" id="franka-play">Play</button>
+          <input id="franka-scrub" type="range" aria-label="Franka frame" min="0" max="114" step="1" value="0">
+          <output id="franka-frame" for="franka-scrub">0/114</output>
+        </div>
+        <figcaption id="franka-legend">Held-out dark real episodes (recorded success and recorded failure), wrist + head cameras synchronized at 10 Hz (30 Hz native) with outcome callouts.</figcaption>
+      </figure>
+      <div class="result">
+        <div>
+          <h3 id="franka-title">Two-stage progression on dark real recordings</h3>
+          <p id="franka-copy"></p>
+        </div>
+        <table class="numbers" aria-label="Franka FR3 two-stage progression">
+          <thead><tr><th scope="col">Stage</th><th scope="col" id="franka-thead">Strict agreement / FP</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Real-only SFT</th><td id="franka-n-realonly">11/20 (55.0%) · 1/10 FP</td></tr>
+            <tr><th scope="row">Twin-aug. SFT</th><td id="franka-n-twinaug">16/20 (80.0%) · 1/10 FP</td></tr>
+            <tr><th scope="row">TwinWM</th><td id="franka-n-twinpo">17/20 (85.0%) · 0/10 FP</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="card">
+        <h4>Dark Real Replays &amp; Single-Policy Closed-Loop Grounding (Paper Tab. 5)</h4>
+        <table class="mini-table">
+          <thead><tr><th>Held-out Benchmark</th><th>Real-only</th><th>Twin-aug.</th><th>TwinWM</th></tr></thead>
+          <tbody>
+            <tr><td>Dark real 20-ep agreement ↑</td><td>55.0%</td><td>80.0%</td><td>85.0%</td></tr>
+            <tr><td>Dark real VLM evaluator ↑</td><td>65.0%</td><td>80.0%</td><td>95.0%</td></tr>
+            <tr><td>Real-init CL agreement ↑ (28 eps)</td><td>43.5%</td><td>89.3%</td><td>100.0%</td></tr>
+            <tr><td>Real-init CL false placements ↓</td><td>56.5%</td><td>10.7%</td><td>0.0%</td></tr>
+            <tr><td>Twin-init CL false placements ↓ (56 eps)</td><td>35.7%</td><td>12.5%</td><td>3.6%</td></tr>
+            <tr><td>Realized policy twin success ↑</td><td>4.8%</td><td>7.1%</td><td>21.4%</td></tr>
+            <tr><td>Grasp-offset contact bal. acc. ↑ (118 clips)</td><td>81.6%</td><td>74.4%</td><td>84.8%</td></tr>
+          </tbody>
+        </table>
+        <p class="card-note">Strict verification requires a single intact wooden block on or inside the plate without wrist-view contradiction. Valid twin replays: Real-only SFT 23/28 &amp; 42/56; Twin-aug. SFT &amp; TwinWM 28/28 &amp; 56/56.</p>
+      </div>
+      <div class="card">
+        <h4>Nine-Policy Closed-Loop Ranking (Paper Tab. 6)</h4>
+        <table class="mini-table">
+          <thead><tr><th>Ranking Metric (7 held-out scenes)</th><th>Real-only</th><th>Twin-aug.</th><th>TwinWM</th></tr></thead>
+          <tbody>
+            <tr><td>Spearman ρ (strict) ↑</td><td>0.39</td><td>0.24</td><td>0.77*</td></tr>
+            <tr><td>90% bootstrap CI (4,000 resamples)</td><td>[−0.06, 0.70]</td><td>[−0.12, 0.63]</td><td>[0.21, 0.87]</td></tr>
+            <tr><td>Spearman ρ (VLM evaluator) ↑</td><td>0.46</td><td>0.23</td><td>0.67*</td></tr>
+            <tr><td>Success-rate MAE (pp) ↓</td><td>17.8</td><td>15.9</td><td>14.8</td></tr>
+            <tr><td>All policy pairs ordered (of 36) ↑</td><td>65.3%</td><td>61.1%</td><td>80.6%</td></tr>
+            <tr><td>Clear pairs ≥ 15 pp gap (of 23) ↑</td><td>76.1%</td><td>60.9%</td><td>93.5%</td></tr>
+            <tr><td>Untrained policy FP (strict) ↓</td><td>10.7%</td><td>0.0%</td><td>0.0%</td></tr>
+            <tr><td>Monotonic across four tiers?</td><td>No</td><td>No</td><td>Yes (ρ = 1.0)</td></tr>
+          </tbody>
+        </table>
+        <p class="card-note">280 rollouts each for Twin-aug. SFT and TwinWM (210 for Real-only SFT). * denotes 90% bootstrap CI strictly above zero (P(ρ &gt; 0) ≥ 0.99).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="citation" class="citation-sec" aria-labelledby="cite-title">
+    <div>
+      <h2 id="cite-title" class="serif">Citation &amp;<br>Resources</h2>
+      <div class="ack-block">
+        <p><strong>Acknowledgements.</strong> This work is supported by KlingAI. We thank our colleagues at KlingAI Research for insightful discussions, infrastructure support, and assistance with real-robot data collection and evaluation.</p>
+        <p style="margin-top:.65rem"><strong>Responsible Use Statement.</strong> All robot videos, digital-twin renders, and visualizations on this page are presented solely for academic research demonstration.</p>
+      </div>
+    </div>
+    <div>
+      <div class="bib-box">
+        <button type="button" class="copy-btn" id="copy-bib">Copy BibTeX</button>
+        <pre id="bibtex-code">@article{chen2026twinwm,
+  title={A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models},
+  author={Chen, Chen and Ji, Chaonan and Huang, Hanzhuo and Liu, Xiaoqiang and Zhang, Guoxin and Wan, Pengfei},
+  journal={arXiv preprint},
+  year={2026},
+  url={https://chenchen235.github.io/TwinWM/}
+}</pre>
+      </div>
+      <div class="links" style="margin-top:1.25rem">
+        <a href="assets/TwinWM-arXiv.pdf">Full Paper &amp; Appendix (24 pp. PDF)</a>
+        <a href="https://github.com/chenchen235/TwinWM">GitHub Repository (chenchen235/TwinWM)</a>
+        <a href="assets/film.mp4" download>Download 1080p Research Film (1 min 39 s)</a>
+        <a href="assets/en.vtt" download>English Captions (.vtt)</a>
+        <a href="assets/zh.vtt" download>Chinese Captions (.vtt)</a>
+        <a href="assets/alignment.json" download>Frame Alignment Metadata (.json)</a>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <strong>TwinWM</strong>
+    <span>University of Chinese Academy of Sciences &nbsp;·&nbsp; ShanghaiTech University &nbsp;·&nbsp; KlingAI Research</span>
+  </footer>
+</div>
+</body>
+</html>

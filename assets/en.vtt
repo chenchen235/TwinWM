@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.550 --> 00:00:01.937
+Watch the gripper close.
+
+2
+00:00:02.650 --> 00:00:06.191
+The real robot lifts the block and places it in the bowl.
+
+3
+00:00:07.450 --> 00:00:11.183
+With the same commands, SFT leaves the block on the table.
+
+4
+00:00:11.750 --> 00:00:14.331
+TwinPO predicts the lift and placement.
+
+5
+00:00:15.380 --> 00:00:18.537
+After an early release, the mug lands off the plate.
+
+6
+00:00:19.930 --> 00:00:25.391
+Across five seeds, TwinPO makes fewer false placement predictions than SFT.
+
+7
+00:00:26.360 --> 00:00:30.307
+Raise both grippers. Watch how the rope bends around the post.
+
+8
+00:00:31.780 --> 00:00:35.833
+TwinPO predicts the raised route in all thirty rollouts.
+
+9
+00:00:37.360 --> 00:00:41.456
+Lift the brush and hold the dustpan still. The pile stays put.
+
+10
+00:00:42.760 --> 00:00:47.304
+TwinPO gets nine of ten scenes right, up from seven with SFT.
+
+11
+00:00:48.350 --> 00:00:52.083
+Stop the arms just before or after the block starts to move.
+
+12
+00:00:52.500 --> 00:00:58.619
+TwinPO reaches the lowest shift and yaw errors, cutting shift error by 24% over IWS.
+
+13
+00:00:59.350 --> 00:01:06.153
+On a dark Franka FR3 rig with 33 real demos, twin data transfers across platforms.
+
+14
+00:01:06.453 --> 00:01:12.126
+Dark real agreement rises from 55% to 80%, and 85% with TwinPO.
+
+15
+00:01:12.800 --> 00:01:21.664
+In dark closed-loop rollouts, strict false placements drop from 56.5% to 10.7%, and 0% with TwinPO.
+
+16
+00:01:22.350 --> 00:01:31.719
+TwinPO guides true policy success, tripling twin success to 21.4% with 0.77 nine-policy ranking.
+
+17
+00:01:32.450 --> 00:01:37.378
+The digital twin shows the video model which outcome fits a robot command.

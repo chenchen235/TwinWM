@@ -1,0 +1,366 @@
+{
+  "opening": {
+    "episode": "162703",
+    "models": [
+      "Real robot",
+      "TwinWM (SFT)",
+      "TwinWM"
+    ],
+    "model_sampling_seed": 1,
+    "action_frames": [
+      0,
+      162
+    ],
+    "matched_camera_anchors": [
+      [
+        35,
+        "left wrist"
+      ],
+      [
+        90,
+        "left wrist"
+      ],
+      [
+        162,
+        "head"
+      ]
+    ],
+    "sync": "Action frame index across source recordings. The three recordings have different container frame rates."
+  },
+  "tasks": {
+    "mug": {
+      "episode_by_row": {
+        "nc": 516,
+        "rl": 518
+      },
+      "seed_by_row": {
+        "nc": 0,
+        "rl": 3
+      },
+      "camera": "front",
+      "rows": [
+        "nc",
+        "rl"
+      ],
+      "columns": [
+        "twin",
+        "iws",
+        "sft",
+        "twinpo"
+      ],
+      "fps": 10,
+      "frames": 193,
+      "source_frame_rgb_sha256": {
+        "nc_twin": {
+          "0": "d03c3376ef42eb6a22fb0e9b08ac10cce0903f8646599bcaa6513378a23ffc5f",
+          "64": "508209b56c188501013cb72224c03c17efa2f3f67a387a8691ad89cd7a621297",
+          "73": "3b3700d9a7efb1c71b376107345e3ddc23b159323fa7f2d17efb8c60cfc3fe35",
+          "81": "fb81deb9a17a917713125be7700ba800ef24f962637312acb046056bd723b738",
+          "128": "c0922435219eeae9d8f068883a1a367a03966af1189cfd342783e2995ceef6c9",
+          "192": "a6ca0443f6e8af266c990473a0dfae22cd956c208db247e01cd1d99bfa5ec9b1"
+        },
+        "nc_iws": {
+          "0": "2dee8976d0b2bd5548fe95b6b9fbcff5e5da1b1fa59af63dd8ee32bfa9436fb2",
+          "64": "7e6f845ea71f83090357139f8f28bce540551fd25033fc30d7f54942402b89ea",
+          "73": "3f0ff60a3af729d305cdfc13d1e27a2572dec1f6d1ba02964464c44b9b49af1e",
+          "81": "db37125fd2cce229c0e547803655887b28ad7aea71ff33af2212192616c9e2f8",
+          "128": "682870468d02185bf40d4988821f64758f2077c0cfe6f0f547341f9520f5a367",
+          "192": "497a16890dc92efc819a28fb8dba583ca409e1e21edb3dd67ac4f67d8ef7b7ee"
+        },
+        "nc_sft": {
+          "0": "d4221c47f278bfb313fdb9dab962d8c2c44ed3e5fbd5ed7681ec2ac1d345f5d6",
+          "64": "4f37e28ffd5581e097ce12ca3391b6dd816f16d8b470b603441560c4959fb31f",
+          "73": "4a9d6b4c8b32650270350d578be2acfa09e9e0c9f759381b13ce6e5299cbe422",
+          "81": "c7a4438125f05a7461cedfaca1ab3b6d1b85c661ef4389d5eaf0f75c929819e7",
+          "128": "2ae8fba955fdd33c27a9dc2dbff0a67bf8945201a5c1512bddbe7b081d9c9125",
+          "192": "9687612570c273c065d9c37f98dead8b4974bbc4ebe104705449d4614cf0cf31"
+        },
+        "nc_twinpo": {
+          "0": "b8518814b33d1950b3ebbc761843993db48d10123e2035bf8250ea9cdf8cc360",
+          "64": "986955d66315058980e060aacf0bf2f48107673e6c71caa9537c452b22a94d36",
+          "73": "818aa83c35d5e7f658c58f81b8ac78ff0e36dcfd1f83d52256f7aa5438f6ee02",
+          "81": "627f48dead32137363b559b506d02a8a5e20d92288a577f78e2511536cf05c9d",
+          "128": "eb15c2400597de4df000132bc8fd1ebecff58e1d003ce0d70a3281121d5b7ec3",
+          "192": "c7794c3d1ecd113353c56d1b2a9a003d0649bd1c1fb5ddd1130935bd4cbcd14e"
+        },
+        "rl_twin": {
+          "0": "f4d081896da39dac48924f54813025b6c9381c65f6231f23f20c65f4f1620d47",
+          "64": "56b90a16e64a96d1a2b258555e4ae2357b160ac2541fe93d487c0de2692fba14",
+          "73": "939ffa0b74ded99ccc90bcea470b227211677b889cbab6b85596cc7335ac42dc",
+          "81": "ebd2890d3f923d94d8b9ead7ca0d40203200637a66fe39aa507aca47ef3f9030",
+          "128": "67e702c9c8b9e01a894e32c3aee3fb09fbc83bb54db78310b52408ecc7bf6123",
+          "192": "1cbb8018cd48cf6309a5ee4948716ecaec308d868fdd1bc9617c852166b8e129"
+        },
+        "rl_iws": {
+          "0": "8438ec4e21a77d16d4fcd3ae656ae9777d7356bae4fea4b2a17bde8b633c6745",
+          "64": "ab66a173573bf0e4e155c8e4169a61aad0aa7369d4b6a669ced7b348095efe94",
+          "73": "86e8652d86de736f56231ead617064feb58f3fed1c620db8916822f54b650a4e",
+          "81": "31fc71f498615ee6b77150cbb69dacc60c4495f048fc2ab53a54882fb1c919cf",
+          "128": "1bbf1bbffd81fc278331a1e83f11b8d66019d1e78d9411daf4d87cdae813da12",
+          "192": "6dacd420b94a8b80451ab077176331a16e3b62850e328ea1a977537f151b2460"
+        },
+        "rl_sft": {
+          "0": "b9083c3b6f8b1dca81ef28dc59f5b6e62a33778c1d4438dd21fe845cfc2f73a6",
+          "64": "b525bee731e43895365559a0938420d4c24904065a1dfb4767e7d0400822db50",
+          "73": "e9bff9b9a5d3ec21dba91a4bb26f10ab14bdc38e7bfd41af4c3681310095908f",
+          "81": "b4bacaf2e5ff3036f6bb8030642b23084a651a152f3bd9c01af5a2aa40c72e30",
+          "128": "3133f6b5d7db4ef06b9f0062fab9020a716b62b2a182c3ffa0dc865c996f2758",
+          "192": "6faef59d7abb8da2118157b048d8aa93088b56fc1e2b7acd49c4dde737c83dc7"
+        },
+        "rl_twinpo": {
+          "0": "476c1a876ebbc9472c17037865428524e6792b51e25a2a0ad47f8c5b93f1abdf",
+          "64": "9c9b3c220c59d4ce6ba72c41ae79f657b960d0fec7bc9ebdd260d9db5f69c11d",
+          "73": "48b11b05f1f110de4111b444af573e8a3f12c205fba257218279c85a807a43d2",
+          "81": "6a4bdb9cf9c59a041e43cb747e4e8e3b1988033297577f5b5905eaa27f6cc2f3",
+          "128": "5b1ca52c5b74e4630f25f03d4455250d70a370af9b7b5d933d030184a2a25aa0",
+          "192": "6acdf40794ba9a3363caa23a18a2986c13106e80deec03a7d9d19b66ca379d7d"
+        }
+      },
+      "prediction_frame_range": [
+        0,
+        192
+      ],
+      "twin_sync": "paired simulator sequence resampled to the 10 Hz model grid"
+    },
+    "rope": {
+      "episode": 605,
+      "camera": "overhead",
+      "rows": [
+        "base",
+        "rup"
+      ],
+      "columns": [
+        "twin",
+        "iws",
+        "sft",
+        "twinpo"
+      ],
+      "fps": 10,
+      "frames": 193,
+      "source_frame_rgb_sha256": {
+        "base_twin": {
+          "0": "779061a46ee1974afa19e89bbe95f4145f3eac2441fdcbe300e5b5094ed5516e",
+          "128": "a5894af04b9dcfcb7be683b64d0915c698503e13a0b78962fe4481278d874ed8",
+          "192": "07c3d9d98d7e66b940a3a01ab8b3961e48ac8d552aad1d68809cbc8b4af0129e"
+        },
+        "base_iws": {
+          "0": "6897b43c54bcaedfbfbbf13f85c48577affc8ef4661ecc4094eecfcf383a1781",
+          "128": "f7d000cf81df272c5491fb463f1336b1038bd52d1cd309b46c353804f61ec6ca",
+          "192": "c92c789149a8ed3b9fa68289c1020b4a1ce20aa4bd7e3fb81cdbcab886a9df6b"
+        },
+        "base_sft": {
+          "0": "b1ef0f375e5c24917d00fcc803e10098736112a5bce8599fca2fc5821bd9eb7b",
+          "128": "bca018457856619a43691dfbdf82cd7d383221cf2ba4c8514e997b2c0b854b5f",
+          "192": "b1f484ffa14a4c765b180b0f6270604ca78288db4df789ef1750bb5dd8985a18"
+        },
+        "base_twinpo": {
+          "0": "4b3eceb5d16d7df94176e1224dfa473d5e74d30ef72078f138df6347d47691d9",
+          "128": "5f0b8a9e44476367619e31e0d57c3a9d2fc26b499b21a428264af91151077357",
+          "192": "fe44b29235a6955a2b041f3ba925dc47e07dcebc5d0553c93edcf5241f47ff4e"
+        },
+        "rup_twin": {
+          "0": "0091d43e4471a7af77552ab0995e8d8e3b16a97d71ac55bb75dc9b2636994ef2",
+          "128": "94d8cb4ae472c52d072e2e2b58b2d4edd1d6160719f5c5650364a96eb879f8f8",
+          "192": "05487c63e3e7912fdb0ec41c672aa1b97f25196ed36e77a5343dbdbce6094d4e"
+        },
+        "rup_iws": {
+          "0": "d6fb3f6833e98478e2bbcb45b40621492fbeac69ccc0104f541c69f3f1d8fdd0",
+          "128": "da72eedab16b35a65918d3e6e8d5f61ab64ca9f00b0f53cec769b80e74dccc86",
+          "192": "ead4b06831b16a5b576cb693dfa55eaf4e1bd72471be3d556ccdcbf7361b5abf"
+        },
+        "rup_sft": {
+          "0": "c4bec0b1beb08ea0cce5cb5634347e54e9cc62a01bdad7d6c81e93d474f55a30",
+          "128": "9ff2526d72e11288132f4fcf22803b7b4cfcc7ce7d6581b094781e96a510dab0",
+          "192": "3096caf66ab4c80b14bcd5eddbb4d3d6ac93e2ca04acfd1109999e1318af69db"
+        },
+        "rup_twinpo": {
+          "0": "db718f62f33c9acd33752f421c9d573d27b8497d8f925eef5ba992625e7e173e",
+          "128": "b90a046cdd2828b523efbfc9441ca8977af2a893ba69d7e971f22a46fd919039",
+          "192": "15a550c84a46f0e628b7646a242a23a041921b80ed5d011764f700d31e76a2d4"
+        }
+      },
+      "prediction_frame_range": [
+        0,
+        192
+      ],
+      "twin_sync": "paired simulator sequence resampled to the 10 Hz model grid"
+    },
+    "sweep": {
+      "episode": 576,
+      "seed_offset": 1,
+      "seed": 5760001,
+      "rows": [
+        "base",
+        "sup"
+      ],
+      "columns": [
+        "twin",
+        "iws",
+        "sft",
+        "twinpo"
+      ],
+      "camera": "overhead",
+      "frames": 193,
+      "fps": 10,
+      "grid_size": [
+        1024,
+        512
+      ],
+      "twin_sync": "20 Hz camera frame 2*t",
+      "source_frame_rgb_sha256": {
+        "base_twin": {
+          "0": "8cba7f1855305ec32e786a8bdad648bc6ee0eb1c5a8b84bd1b41721e74ffeba3",
+          "128": "655f3ce3828b8f7773e452d672539715a2af10a8d7304051a497cb1e3cbba0de",
+          "192": "77e161d086a5cde89c1536c790539d6e22bf1dd437f1e2d38a2623807fe11125"
+        },
+        "base_iws": {
+          "0": "c02fbce2e5dc2cc4ada6659edd09a13584015740b1cb6a39033434742a067b1e",
+          "128": "f7a836aea8aa5d9eb819965ba7f4bb777d026751a0e41ea6b0668c9bd6a7683b",
+          "192": "1338145eb32c2f416bc1fe73066bcdf25b65f8313aeb4967e71d50834ae570f8"
+        },
+        "base_sft": {
+          "0": "31bae9ef1c6f2a69ca2e93fbc9b491557c989105e11475b30c27afb98bbfb601",
+          "128": "91fc37e6600325571f3667caeecfab509fbafc8850cc700513806830013f3ed2",
+          "192": "eab3aea2bf8e6dd3f295df7326bacabf4beb6e31248ce244541d18245eae7d10"
+        },
+        "base_twinpo": {
+          "0": "e0f7e7a5b2157392be5a32e59acad8f6dddda35cc695df18761291d556d8286b",
+          "128": "75bb17e5f8a6a5b5b132e4de016069d535fa390629675709e417c382584885ee",
+          "192": "a8278b69749627c63fe4af48df25a9f7414cab54c5d1cdcfd05c0cfc45998f36"
+        },
+        "sup_twin": {
+          "0": "5c05e81080d9631c97b4104ddcbf4229c69989605a714134f20fe074ddd46717",
+          "128": "286e14c70cd770aa0b7065d708e628279e6316bbf1bf7eac1e6943cce6e4d5f4",
+          "192": "7274ef1f670e528fdef3fff6a1e77f5f41cc791aede47699253a5d2d3a3c4157"
+        },
+        "sup_iws": {
+          "0": "c02fbce2e5dc2cc4ada6659edd09a13584015740b1cb6a39033434742a067b1e",
+          "128": "afb59777d462d51466e81731d9d6abd9d1dc6f87506c2b0fc71c399dde58d48b",
+          "192": "054fad67b4a27d966f66a2ed133df52de922c69c201964e7526e0b7ab5a98d11"
+        },
+        "sup_sft": {
+          "0": "c41ce9bef65ad19885186d8f85c6d40639491ccd5c13313faba11d8ae0c12cc9",
+          "128": "1c6c1c9e74b6685619fd9efe355f811c898f3d3bcc7e1f4c7cbd3bdcc30472a3",
+          "192": "1d1fd50b90da762a0ee18e17c03b835480938618892e39ed14a7f7d5f3bca7db"
+        },
+        "sup_twinpo": {
+          "0": "21a4ba5c2010b20b2db2319075034f3e26ddcc4e00169832998722e2903157ba",
+          "128": "d6aeb7dfbb99cbb4aab9ba3ce5138262eb9c729c5e50334a3dd4b4952e80abda",
+          "192": "3ca3a21108b6bd3e9fa4a7ee73b984d879d34a12435ddd90d9e0b0f17398b69b"
+        }
+      },
+      "bytes": 2561670,
+      "sha256": "9c16b2ef213532ae7cd676ea6096ca1dfdd958d13a71a634a04b7657c2220d58"
+    },
+    "push": {
+      "episode": 594,
+      "camera": "overhead",
+      "rows": [
+        "before",
+        "after"
+      ],
+      "columns": [
+        "twin",
+        "iws",
+        "sft",
+        "twinpo"
+      ],
+      "fps": 10,
+      "frames": 39,
+      "source_frame_rgb_sha256": {
+        "before_twin": {
+          "0": "53d28feb387f2813a43150cd7449f50b81c03a6ad71981186403575c5e78067a",
+          "30": "97f24cdd8466cddf34412260d1b25bbb467b175e090af8954a8d29cb7ccd2bfe",
+          "38": "0d386df4153a54e277ca15b41261e66e49b18eb0b198d63358994dda1695398d"
+        },
+        "before_iws": {
+          "0": "984690431389e537701d35e3c1f607e743fbe60b9ba9507ebbc357de3973057f",
+          "30": "571d049d733e3f26273c78f01c9b351715248e033cf485765b205714ed89b8cd",
+          "38": "174ae7f36fbb1099d768ee4311119138cb3926c2c0bcf411197ee8f5f55b6bc1"
+        },
+        "before_sft": {
+          "0": "d6b09f183b349b895e0f32d8c59cfed08e032a18e387c7ec75456444ec497759",
+          "30": "ad36d63f3152a0a200ca0dc4bdee392d2a0944e1825f3e13ca2c4c84dbebc23b",
+          "38": "84255f8a10f97f45b173d3877fc5c86bea02bd9452bd64342c62d9e1ca8902f0"
+        },
+        "before_twinpo": {
+          "0": "954da9e41081ebb5bdb17fb6358b36c7820f0b1baeb871cdad2d249d4130c76c",
+          "30": "3a526868e418c89041afb7450e213eb1f9b74198ae82eb608a56e511444ce768",
+          "38": "785c53a9fd166b6cac1d6623da421bd328077ebe0cfda36fbc09e412ab475e58"
+        },
+        "after_twin": {
+          "0": "6911d5c1951ec44cdb761bf0f8db4b60be11a3aa24768e2fbc59423a05048a7f",
+          "30": "8dd00cb947c7ecb786e68260e25981ac272cb5a21dbaaa9fd191704f968d251b",
+          "38": "7c110ee7bc04cb57fb470e5a0fc173671ce08fd79d3a820dc8f0687b18054ff5"
+        },
+        "after_iws": {
+          "0": "984690431389e537701d35e3c1f607e743fbe60b9ba9507ebbc357de3973057f",
+          "30": "ca9cc6d362c77fac72c35c23a6a512e06a308c777d084f29c5ad1f0e2e6df4ab",
+          "38": "4c52d47577c5926e282713d5a0a8bfa2c1a76649f54aa0b683e086325f382f12"
+        },
+        "after_sft": {
+          "0": "ea3dff242aff307d906027fa84117ce4025bb03296defcacf47e60d363d04ad4",
+          "30": "47daa0962b5d122c1cf229ff2750343c3be69da15ff034265670f3375be17d17",
+          "38": "b31a0e65588625ffd8dce8959175a0e0c282e88c1e3f43e7b1d0d6f810cc5bb1"
+        },
+        "after_twinpo": {
+          "0": "dd9d58815f2f5337c99fa7e94d8acc6b83c5401f5a808fe016d495cd8aa5cf1c",
+          "30": "c1ff56d2fb5246a7aef7660c0a193fd2e7cfb83a03dceaa764d51da500a063fb",
+          "38": "fc81a845d9d3136234099280b87f86077fadf7f88ee76c53d8a1cfad2777e49a"
+        }
+      },
+      "prediction_frame_range": [
+        0,
+        38
+      ],
+      "twin_sync": "20 Hz camera frame 2*(5+t)"
+    }
+  },
+  "franka_fr3": {
+    "open_loop_dark_real": {
+      "episodes": [
+        "heldout_dark_real_success",
+        "heldout_dark_real_failure"
+      ],
+      "columns": [
+        "Real robot",
+        "Real-only SFT",
+        "Twin-aug. SFT",
+        "TwinWM"
+      ],
+      "native_fps": 30,
+      "web_grid_fps": 10,
+      "frames": 115
+    },
+    "closed_loop_dark_real_init": {
+      "scene_seed": "heldout_dark_scene_A_seed3",
+      "columns": [
+        "Real-only SFT",
+        "Twin-aug. SFT",
+        "TwinWM"
+      ],
+      "rows": [
+        "World model (dark real init)",
+        "Isaac Sim digital-twin replay (same policy actions)"
+      ],
+      "twin_ramp_steps": 50,
+      "web_grid_fps": 10,
+      "frames": 130
+    },
+    "closed_loop_twin_init": {
+      "scene_seed": "heldout_dark_scene_B_seed0",
+      "columns": [
+        "Real-only SFT",
+        "Twin-aug. SFT",
+        "TwinWM"
+      ],
+      "rows": [
+        "World model (twin init)",
+        "Isaac Sim digital-twin replay (same policy actions)"
+      ],
+      "twin_ramp_steps": 50,
+      "web_grid_fps": 10,
+      "frames": 155
+    }
+  }
+}
