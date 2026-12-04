@@ -319,16 +319,16 @@
           <thead><tr><th>Ranking Metric (7 held-out scenes)</th><th>Real-only</th><th>Twin-aug.</th><th>TwinWM</th></tr></thead>
           <tbody>
             <tr><td>Spearman ρ (strict) ↑</td><td>0.39</td><td>0.24</td><td>0.77*</td></tr>
-            <tr><td>90% bootstrap CI (4,000 resamples)</td><td>[−0.06, 0.70]</td><td>[−0.12, 0.63]</td><td>[0.21, 0.87]</td></tr>
+            <tr><td>95% bootstrap CI (4,000 resamples)</td><td>[−0.13, 0.75]</td><td>[−0.18, 0.69]</td><td>[0.12, 0.89]</td></tr>
             <tr><td>Spearman ρ (VLM evaluator) ↑</td><td>0.46</td><td>0.23</td><td>0.67*</td></tr>
-            <tr><td>Success-rate MAE (pp) ↓</td><td>17.8</td><td>15.9</td><td>14.8</td></tr>
+            <tr><td>Success-rate MAE (VLM, pp) ↓</td><td>17.8</td><td>15.9</td><td>14.8</td></tr>
             <tr><td>All policy pairs ordered (of 36) ↑</td><td>65.3%</td><td>61.1%</td><td>80.6%</td></tr>
             <tr><td>Clear pairs ≥ 15 pp gap (of 23) ↑</td><td>76.1%</td><td>60.9%</td><td>93.5%</td></tr>
             <tr><td>Untrained policy FP (strict) ↓</td><td>10.7%</td><td>0.0%</td><td>0.0%</td></tr>
             <tr><td>Monotonic across four tiers?</td><td>No</td><td>No</td><td>Yes (ρ = 1.0)</td></tr>
           </tbody>
         </table>
-        <p class="card-note">280 rollouts each for Twin-aug. SFT and TwinWM (210 for Real-only SFT). * denotes 90% bootstrap CI strictly above zero (P(ρ &gt; 0) ≥ 0.99).</p>
+        <p class="card-note">280 rollouts each for Twin-aug. SFT and TwinWM (210 for Real-only SFT). * denotes 95% episode-level bootstrap CI strictly above zero (P(ρ &gt; 0) ≥ 0.99).</p>
       </div>
     </div>
   </div>
@@ -355,7 +355,7 @@
 }</pre>
       </div>
       <div class="links" style="margin-top:1.25rem">
-        <a href="assets/TwinWM-arXiv.pdf">Full Paper &amp; Appendix (24 pp. PDF)</a>
+        <a href="assets/TwinWM-arXiv.pdf">Full Paper &amp; Appendix (26 pp. PDF)</a>
         <a href="https://github.com/chenchen235/TwinWM">GitHub Repository (chenchen235/TwinWM)</a>
         <a href="assets/film.mp4" download>Download 1080p Research Film (1 min 39 s)</a>
         <a href="assets/en.vtt" download>English Captions (.vtt)</a>
