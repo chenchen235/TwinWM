@@ -7,6 +7,7 @@
 <sup>1</sup>University of Chinese Academy of Sciences &emsp; <sup>2</sup>ShanghaiTech University &emsp; <sup>3</sup>KlingAI Research  
 <sup>*</sup>This work was conducted during the authors' internships at KlingAI. &emsp; <sup>†</sup>Project Leader. &emsp; <sup>‡</sup>Corresponding Author.
 
+- **arXiv:** https://arxiv.org/abs/2612.08422
 - **Project Page:** https://chenchen235.github.io/TwinWM/
 - **Paper PDF (with Appendix):** [`assets/TwinWM-arXiv.pdf`](assets/TwinWM-arXiv.pdf)
 
@@ -22,8 +23,11 @@
 @article{chen2026twinwm,
   title={A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models},
   author={Chen, Chen and Ji, Chaonan and Huang, Hanzhuo and Liu, Xiaoqiang and Zhang, Guoxin and Wan, Pengfei},
-  journal={arXiv preprint},
+  journal={arXiv preprint arXiv:2612.08422},
   year={2026},
-  url={https://chenchen235.github.io/TwinWM/}
+  eprint={2612.08422},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2612.08422}
 }
 ```
